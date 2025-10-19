@@ -1,0 +1,255 @@
+# **OCI Generative AI — Module 1: Introduction to Large Language Models**
+
+> *Instructor: Ari*
+> *Goal: Provide an accessible yet technically grounded overview of Large Language Models (LLMs).*
+
+---
+
+## 🧩 **1. What Is a Language Model?**
+
+A **language model (LM)** is a **probabilistic model of text** — it assigns probabilities to possible words that could appear next in a sequence.
+
+Example:
+
+> “I wrote to the zoo to send me a pet. They sent me a ___”
+
+The model computes a **probability distribution** over its vocabulary for the next word.
+
+* The model “knows” a **vocabulary** — a finite set of words it can generate or evaluate.
+* It assigns a **probability score** to each word in that vocabulary.
+* No words **outside** the vocabulary are ever considered.
+
+In essence, an LM predicts **“what comes next”** in a sequence based on what came before.
+
+---
+
+## 🧠 **2. What Makes a Language Model “Large”?**
+
+**Large Language Models (LLMs)** are not fundamentally different from traditional LMs — the “large” part refers to **the number of parameters**.
+
+* **Parameters** = the model’s internal weights learned during training.
+* There is **no universal threshold** defining what counts as “large.”
+* Even relatively small models like **BERT** are sometimes referred to as LLMs, depending on context.
+
+So the “L” in **LLM** is **descriptive, not categorical** — it signals computational scale, not a specific architecture or behavior.
+
+## 🧠 What “Parameters” Mean in LLMs
+
+At the core of every neural network — including a large language model — are **parameters**, which are **numerical values (weights and biases)** that the model learns during training.
+
+Think of parameters as the **knowledge storage units** of the model.
+They represent *what the model has learned* about language patterns, grammar, meaning, and context.
+
+### 1️⃣ Each Parameter = One Learned Connection
+
+When a model processes text, it passes data through multiple **layers of interconnected neurons**.
+Each connection between two neurons has a **weight** — a parameter that tells the model **how strongly** one neuron influences another.
+
+During training:
+
+* The model predicts the next word.
+* It compares its prediction with the actual next word.
+* It adjusts its parameters (weights) slightly to reduce error.
+
+These adjustments accumulate over billions of training examples, forming a rich internal representation of language.
+
+---
+
+## ⚙️ Types of Parameters
+
+1. **Weights (W)** → numerical values defining how much influence one unit has on another.
+2. **Biases (b)** → constants added to each layer’s computation to shift activations.
+
+Together, they define the mathematical functions inside the neural network.
+
+---
+
+## 🧮 Why Size = Number of Parameters
+
+The **number of parameters** reflects:
+
+* **How much information the model can learn**
+* **How expressive its internal representations can be**
+* **How much computation and memory it needs**
+
+
+---
+
+## ⚙️ **3. Core Functionality**
+
+Given a sequence of words (a *prefix*), an LLM:
+
+1. Computes a **probability distribution** over possible next words.
+2. Uses that distribution to **generate text** or to **score** possible continuations.
+3. Enables downstream tasks like:
+
+   * **Text generation**
+   * **Completion**
+   * **Classification**
+   * **Summarization**, etc.
+
+---
+
+## 🎯 **4. Key Questions That Drive the Module**
+
+1. **Architecture**
+
+   * How are LLMs built?
+   * What does their internal structure imply about their capabilities?
+
+2. **Distribution Control**
+
+   * How can we influence the probability distribution of outputs?
+   * Through **prompting** (without changing parameters) or **training** (by modifying them).
+
+3. **Decoding**
+
+   * How do we convert probability distributions into actual text?
+   * What algorithms and strategies guide that process?
+
+---
+# **OCI Generative AI — Lesson 2: LLM Architectures**
+
+> *Instructor: Ari*
+> *Focus: Understanding the major architectural types of Large Language Models (LLMs): **Encoders**, **Decoders**, and **Encoder–Decoder hybrids.***
+
+---
+
+## 🧩 1. Architectural Overview
+
+Language-model architectures fall into **two primary categories**, each aligned with a distinct capability:
+
+| Architecture        | Primary Capability        | Typical Use                                     |
+| ------------------- | ------------------------- | ----------------------------------------------- |
+| **Encoder**         | Text → Vector (Embedding) | Understanding, classification, retrieval        |
+| **Decoder**         | Text → Text (Generation)  | Completion, summarization, dialogue             |
+| **Encoder–Decoder** | Sequence → Sequence       | Translation, summarization, cross-lingual tasks |
+
+Both are built on the **Transformer** framework introduced in *“Attention Is All You Need” (2017)* — a model that revolutionized modern NLP.
+
+---
+
+## ⚙️ 2. The Transformer Foundation
+
+> **Transformer = universal building block** behind today’s LLMs.
+> It uses *self-attention* mechanisms to capture relationships between words, regardless of distance in the sentence.
+
+While details like *multi-head attention* and *positional encoding* are beyond this module, every encoder, decoder, and hybrid model ultimately stems from this architecture.
+
+---
+
+## 🧠 3. Model Size and Parameters
+
+* **Model size** = total number of **trainable parameters** (weights + biases).
+* Parameters scale by **orders of magnitude** (logarithmic growth).
+* **Decoder models** are typically **much larger** than encoders.
+
+Reason:
+
+* Historically, **larger decoders → more fluent text generation.**
+* **Encoders** don’t need to be massive to produce strong embeddings.
+* Recent research shows small models can generate fluent text with clever optimization.
+
+---
+
+## 🧭 4. Encoders: Embedding Text
+
+**Encoders** convert text into **dense numerical vectors** that capture meaning.
+
+### 🧩 How It Works
+
+Example: “They sent me a …”
+→ The model outputs:
+
+* One vector per word (token)
+* One vector for the entire sentence
+
+### 📈 Applications
+
+* **Classification** (sentiment, intent)
+* **Regression**
+* **Semantic / Vector Search**
+
+### 🗄️ Semantic Search Example
+
+1. **Embed** every document in a database.
+2. **Embed** the query text.
+3. Compute **vector similarity** (e.g., cosine similarity).
+4. Retrieve the most similar documents.
+
+Popular encoder: **BERT** (2018).
+
+---
+
+## 💬 5. Decoders: Generating Text
+
+**Decoders** generate text **one token at a time**.
+
+### ⚙️ Mechanism
+
+1. Take an input sequence of tokens.
+2. Predict the next token (probability distribution over the vocabulary).
+3. Append the new token to the sequence.
+4. Repeat until completion.
+
+This iterative process = **decoding loop**, and it’s **computationally expensive** because each generation step depends on all previous ones.
+
+### 🚀 Examples
+
+* **Cohere Command**
+* **GPT-4**
+* **LLaMA**
+
+### ⚠️ Key Note
+
+Decoders are **not** typically used for embedding; that’s the encoder’s domain.
+
+---
+
+## 🔗 6. Encoder–Decoder Models
+
+These combine the two approaches:
+
+> *An encoder embeds the input sequence → the decoder generates the output sequence.*
+
+### 🧭 Typical Use Case: Machine Translation
+
+* Input: English sentence
+* Encoder produces contextual embeddings
+* Decoder consumes them and emits the translated tokens sequentially
+
+### 🔁 Process Flow
+
+```
+Input Tokens → Encoder → Embeddings → Decoder → Output Tokens (one at a time)
+```
+
+After each token generation, that token is fed back into the decoder (self-referential loop) to guide the next prediction.
+
+---
+
+## 📊 7. Task–Model Alignment Summary
+
+| Task Type          | Encoder | Decoder | Encoder–Decoder |
+| ------------------ | :-----: | :-----: | :-------------: |
+| Classification     |    ✅    |    ⚪    |        ⚪        |
+| Embedding          |    ✅    |    ⚪    |        ⚪        |
+| Text Generation    |    ⚪    |    ✅    |        ⚪        |
+| Translation        |    ⚪    |    ⚪    |        ✅        |
+| Question Answering |    ✅    |    ✅    |        ✅        |
+| Dialogue           |    ⚪    |    ✅    |        ⚪        |
+
+> ⚪ = possible but non-optimal
+> ✅ = preferred architecture
+
+---
+
+## 🧩 8. Key Takeaways
+
+* **Encoders** → represent meaning numerically.
+* **Decoders** → produce language sequentially.
+* **Encoder–Decoders** → link understanding and generation.
+* **All** are transformer-based and differ in direction of data flow.
+* **Model size grows exponentially**, not linearly, with capacity.
+
+---
